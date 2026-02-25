@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amelia — Annual Review 2025 → 2026</title>
+<style>
+  :root {
+    /* ── PANTONE 2026 Powdered Pastels ── */
+    --lemon-icing:        #F6EBC8;
+    --nimbus-cloud:       #D5D5D8;
+    --raindrops-roses:    #EBD8DB;
+    --cloud-dancer:       #F0EEE9;
+    --ice-melt:           #D3E4F1;
+    --peach-dust:         #F0D8CC;
+    --almost-aqua:        #CFD6C5;
+    --orchid-tint:        #DBD2DB;
+
+    /* ── Light Base ── */
+    --bg:              #F7F5F0;
+    --bg-warm:         #F2EDE6;
+    --bg-card:         #FFFFFF;
+    --bg-card-hover:   #FAFAF8;
+
+    /* ── Dark Text (harmonized with pastels) ── */
+    --text-primary:    #2A2520;
+    --text-secondary:  #6B6560;
+    --text-muted:      #A8A29E;
+    --text-light:      #C8C3BE;
+
+    /* ── Borders ── */
+    --border:          #E8E4DE;
+    --border-hover:    #D0CBC4;
+
+    /* ── Accent ── */
+    --accent:          #7B9BAF;
+
+    /* ── Typography ── */
+    --font: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  TOP NAV                              */
+  /* ══════════════════════════════════════ */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    gap: 0.25rem;
+    background: linear-gradient(to bottom, rgba(247,245,240,0.97) 0%, rgba(247,245,240,0) 100%);
+    pointer-events: none;
+  }
+
+  .top-nav a {
+    pointer-events: all;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+  }
+
+  .top-nav a:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+
+  .top-nav a.active {
+    color: #fff;
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .top-nav .sep {
+    color: var(--text-light);
+    font-size: 0.65rem;
+    pointer-events: none;
+    padding: 0 0.15rem;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  PROGRESS INDICATOR (C2)              */
+  /* ══════════════════════════════════════ */
+  .progress-track {
+    position: fixed;
+    right: 1.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .progress-track.visible { opacity: 1; }
+
+  .progress-line {
+    width: 2px;
+    height: 120px;
+    background: var(--border);
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: height 0.3s ease;
+  }
+
+  .progress-label {
+    writing-mode: vertical-rl;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  HERO (B3 — Gradient Mesh)            */
+  /* ══════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-mesh {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, var(--peach-dust) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 75% 20%, var(--ice-melt) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 70% at 50% 80%, var(--lemon-icing) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 40% at 85% 70%, var(--orchid-tint) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 50% at 10% 75%, var(--almost-aqua) 0%, transparent 50%);
+    opacity: 0.35;
+    filter: blur(60px);
+    animation: meshDrift 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes meshDrift {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.05) translate(10px, -15px); }
+    100% { transform: scale(1) translate(-5px, 10px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .year-cards {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+
+  /* C1 — Breathing animation */
+  .year-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 3.5rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    color: inherit;
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .year-card:nth-child(3) { animation-delay: 2s; }
+
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .year-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 20px 50px rgba(42,37,32,0.08);
+    animation-play-state: paused;
+  }
+
+  .year-card:nth-child(1):hover { border-color: var(--peach-dust); background: rgba(240,216,204,0.15); }
+  .year-card:nth-child(3):hover { border-color: var(--ice-melt); background: rgba(211,228,241,0.15); }
+
+  .year-card .year-num {
+    font-size: clamp(4rem, 10vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+  }
+
+  .year-card:nth-child(1):hover .year-num { color: #B8857A; }
+  .year-card:nth-child(3):hover .year-num { color: var(--accent); }
+
+  .year-card .year-sub {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+  }
+
+  .year-arrow {
+    font-size: 1.4rem;
+    color: var(--text-light);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.3s;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  PAGE CONTAINERS                      */
+  /* ══════════════════════════════════════ */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ══════════════════════════════════════ */
+  /*  SECTION                              */
+  /* ══════════════════════════════════════ */
+  .section {
+    padding: 7rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin-bottom: 4rem;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  TIMELINE (A2) — Left Side            */
+  /* ══════════════════════════════════════ */
+  .timeline-section {
+    padding: 5rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline-wrap {
+    position: relative;
+    padding-left: 3.5rem;
+  }
+
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-node {
+    position: relative;
+    margin-bottom: 4rem;
+  }
+
+  .timeline-node:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3.5rem;
+    top: 0.5rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    transition: all 0.4s ease;
+    z-index: 1;
+  }
+
+  .timeline-node:hover .timeline-dot,
+  .timeline-node.in-view .timeline-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(123,155,175,0.15);
+  }
+
+  .tl-tag {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .tl-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tl-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    padding: 0.25rem 0 0.25rem 1.1rem;
+    position: relative;
+  }
+
+  .tl-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-light);
+  }
+
+  .tl-bullets li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  DATA HIGHLIGHT CARDS (A1)            */
+  /* ══════════════════════════════════════ */
+  .data-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .data-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .data-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42,37,32,0.06);
+  }
+
+  .data-num {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .data-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  COLOR BAND DIVIDER (B1)              */
+  /* ══════════════════════════════════════ */
+  .color-band {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .color-band-tall {
+    width: 100%;
+    padding: 3rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .color-band-tall .band-inner {
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  FULLSCREEN QUOTE (B2)                */
+  /* ══════════════════════════════════════ */
+  .fullscreen-quote {
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fq-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    z-index: 0;
+  }
+
+  .fq-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  .fq-mark {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.15;
+    color: var(--text-primary);
+    margin-bottom: -1rem;
+  }
+
+  .fq-text {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .fq-note {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  INLINE QUOTE (smaller)               */
+  /* ══════════════════════════════════════ */
+  .inline-quote {
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 12px 12px 0;
+    background: rgba(255,255,255,0.5);
+  }
+
+  .inline-quote blockquote {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .inline-quote .iq-note {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  GOAL CARDS (2026)                    */
+  /* ══════════════════════════════════════ */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .goal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.75rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .goal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(42,37,32,0.06);
+    border-color: var(--border-hover);
+  }
+
+  .goal-card .gc-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .goal-card .gc-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .goal-card .gc-bullets li {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding: 0.2rem 0 0.2rem 1rem;
+    position: relative;
+  }
+
+  .goal-card .gc-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58rem;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-light);
+  }
+
+  .goal-card .gc-bullets li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  PAGE CTA                             */
+  /* ══════════════════════════════════════ */
+  .page-cta {
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .page-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    transition: all 0.3s ease;
+  }
+
+  .page-cta a:hover {
+    background: var(--text-primary);
+    color: var(--bg);
+    border-color: var(--text-primary);
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  PANTONE BAR                          */
+  /* ══════════════════════════════════════ */
+  .pantone-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 3rem 2rem 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(42,37,32,0.08);
+    transition: transform 0.3s ease;
+    position: relative;
+    cursor: default;
+  }
+
+  .swatch:hover { transform: scale(1.35); }
+
+  .swatch::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -1.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.5rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .swatch:hover::after { opacity: 1; }
+
+  /* ══════════════════════════════════════ */
+  /*  FOOTER                               */
+  /* ══════════════════════════════════════ */
+  .footer {
+    text-align: center;
+    padding: 2rem 2rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer p {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  ANIMATIONS                           */
+  /* ══════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════════════ */
+  /*  RESPONSIVE                           */
+  /* ══════════════════════════════════════ */
+  @media (max-width: 768px) {
+    .top-nav { padding: 1rem 1.2rem; }
+    .year-cards { flex-direction: column; gap: 1.5rem; }
+    .year-arrow { transform: rotate(90deg); }
+    .section, .timeline-section { padding: 4rem 1.5rem; }
+    .timeline-wrap { padding-left: 2.5rem; }
+    .timeline-wrap::before { left: 5px; }
+    .timeline-dot { left: -2.5rem; width: 12px; height: 12px; }
+    .fullscreen-quote { min-height: 40vh; padding: 3rem 1.5rem; }
+    .progress-track { display: none; }
+    .data-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .data-cards { grid-template-columns: 1fr; }
+    .goals-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Top Nav ── -->
+<nav class="top-nav" id="topNav">
+  <a href="#" data-page="home" class="active">首页</a>
+  <span class="sep">/</span>
+  <a href="#" data-page="page2025">2025</a>
+  <span class="sep">/</span>
+  <a href="#" data-page="page2026">2026</a>
+</nav>
+
+<!-- ── Progress Indicator (C2) ── -->
+<div class="progress-track" id="progressTrack">
+  <div class="progress-line">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <span class="progress-label" id="progressLabel">2025</span>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!--  HOME                                   -->
+<!-- ════════════════════════════════════════ -->
+<div class="page active" id="home">
+  <section class="hero">
+    <div class="hero-mesh"></div>
+    <div class="hero-content">
+      <p class="hero-label">Annual Review & Outlook</p>
+      <div class="year-cards">
+        <a class="year-card" data-goto="page2025">
+          <span class="year-num">2025</span>
+          <span class="year-sub">回顾 · 感悟</span>
+        </a>
+        <span class="year-arrow">→</span>
+        <a class="year-card" data-goto="page2026">
+          <span class="year-num">2026</span>
+          <span class="year-sub">展望 · 行动</span>
+        </a>
+      </div>
+    </div>
+    <p class="hero-scroll">Click a year to begin</p>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!--  2025 PAGE                              -->
+<!-- ════════════════════════════════════════ -->
+<div class="page" id="page2025">
+
+  <!-- ── Header ── -->
+  <section class="section" style="padding-bottom: 3rem;">
+    <div class="fade-in">
+      <div class="section-tag">2025 — 年度回顾</div>
+      <h1 class="section-title">做过什么<br>悟到什么</h1>
+      <p class="section-desc">四段经历，四种成长。从 DuckChain 到 Fair Shares，从数据飞轮到"先做"哲学。</p>
+    </div>
+  </section>
+
+  <!-- ── Timeline ── -->
+  <section class="timeline-section">
+    <div class="timeline-wrap">
+
+      <!-- Node 1: DuckChain SBT -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--lemon-icing);"></div>
+        <div class="tl-tag" style="color: #B8A060;">01 — DuckChain · SBT 日本推广</div>
+        <div class="tl-title">把"哄人推事"练到成熟</div>
+        <ul class="tl-bullets">
+          <li>跟日本 KOL / Agency 的实战沟通</li>
+          <li><strong>核心能力</strong>：把不确定拆成确定动作</li>
+          <li>这次不一样——<strong>用得更成熟了</strong></li>
+          <li>SBT 在日本推得不错，挺有成就感</li>
+        </ul>
+
+        <div class="data-cards" style="margin-top: 1.5rem;">
+          <div class="data-card">
+            <div class="data-num" style="color: #B8A060;">JP</div>
+            <div class="data-label">日本市场主攻</div>
+          </div>
+          <div class="data-card">
+            <div class="data-num" style="color: #B8A060;">SBT</div>
+            <div class="data-label">Soulbound Token Sales</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 2: DuckChain Listing -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--nimbus-cloud);"></div>
+        <div class="tl-tag" style="color: #8A8A8E;">02 — DuckChain · 上所资料准备</div>
+        <div class="tl-title">被迫把项目"摊开"</div>
+        <ul class="tl-bullets">
+          <li>第一次完整接触上所文书 & 流程</li>
+          <li>所有维度摊开：团队、tokenomics、roadmap、融资、竞品、合规……</li>
+          <li>想糊弄？<strong>糊弄不过去</strong></li>
+          <li>反过来是超好的学习——看别人怎么呈现、怎么组织信息</li>
+        </ul>
+      </div>
+
+      <!-- Color band divider -->
+      <div class="color-band-tall fade-in">
+        <div class="band-inner" style="background: var(--lemon-icing);"></div>
+      </div>
+
+      <!-- Node 3: Denver -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--raindrops-roses);"></div>
+        <div class="tl-tag" style="color: #B89498;">03 — Denver 跑会</div>
+        <div class="tl-title">赛道直觉与自证预言</div>
+        <ul class="tl-bullets">
+          <li>2 月在 Denver，直觉判断：<strong>RWA / 稳定币 / 链上美股会起来</strong></li>
+          <li>回头看像"自证预言"——先相信，再做事，结果被推出来</li>
+          <li>币圈不是"世界先发生"，是"大家先相信"</li>
+        </ul>
+      </div>
+
+      <!-- Color band divider -->
+      <div class="color-band-tall fade-in">
+        <div class="band-inner" style="background: var(--raindrops-roses);"></div>
+      </div>
+
+      <!-- Node 4: Quack AI -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--almost-aqua);"></div>
+        <div class="tl-tag" style="color: #7A8E74;">04 — Quack AI BD</div>
+        <div class="tl-title">数据驱动的飞轮</div>
+        <ul class="tl-bullets">
+          <li>最大收获：<strong>BD 思路升级</strong>，不是做了多少合作</li>
+          <li>学会一步步试验、用数据撬合作</li>
+          <li>从 BNB 建联到深度合作——<strong>一步步做成的</strong></li>
+        </ul>
+
+        <div class="data-cards" style="margin-top: 1.5rem;">
+          <div class="data-card">
+            <div class="data-num" style="color: #7A8E74;">BNB</div>
+            <div class="data-label">从建联到深度合作</div>
+          </div>
+          <div class="data-card">
+            <div class="data-num" style="color: #7A8E74;">↑</div>
+            <div class="data-label">数据飞轮驱动</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color band divider -->
+      <div class="color-band-tall fade-in">
+        <div class="band-inner" style="background: var(--almost-aqua);"></div>
+      </div>
+
+      <!-- Node 5: Fair Shares -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--peach-dust);"></div>
+        <div class="tl-tag" style="color: #B88A7A;">05 — Fair Shares</div>
+        <div class="tl-title">最难的路，最真的成长</div>
+        <ul class="tl-bullets">
+          <li>Taylor：<strong>我们要结果导向，data is everything</strong></li>
+          <li>赛道"垄断 + 难 + 门槛高"，BD 频繁吃闭门羹</li>
+          <li>疯狂调整思路、疯狂试</li>
+        </ul>
+      </div>
+
+      <!-- Node 6: Fair Shares Turning Point -->
+      <div class="timeline-node fade-in">
+        <div class="timeline-dot" style="border-color: var(--orchid-tint); background: var(--orchid-tint);"></div>
+        <div class="tl-tag" style="color: #8E7A8E;">转折点</div>
+        <div class="tl-title">"先做。"</div>
+        <ul class="tl-bullets">
+          <li>找 David 和 Taylor 说难度比想象大，他们回了一句：<strong>先做</strong></li>
+          <li>那一刻反而松了口气</li>
+          <li>后来 BD、KOL、社群数据慢慢有起色</li>
+          <li>验证了：<strong>先尝试，总有能走通的路</strong></li>
+        </ul>
+      </div>
+
+    </div><!-- timeline-wrap -->
+  </section>
+
+  <!-- ── Fullscreen Quote 1 (B2) ── -->
+  <div class="fullscreen-quote fade-in">
+    <div class="fq-bg" style="background: linear-gradient(135deg, var(--orchid-tint), var(--ice-melt));"></div>
+    <div class="fq-content">
+      <div class="fq-mark">"</div>
+      <div class="fq-text">世界上有很多事情，是不需要一眼看到底的。</div>
+      <div class="fq-note">很多人卡住，不是因为能力不够，是太想一开始就看清所有风险。<br>真正能成的人，是敢走第一步，走着走着就把路走出来了。</div>
+    </div>
+  </div>
+
+  <!-- ── 年度感悟 ── -->
+  <section class="section">
+    <div class="fade-in">
+      <div class="section-tag">年度感悟</div>
+      <h2 class="section-title">两个核心认知</h2>
+    </div>
+
+    <div class="inline-quote fade-in" style="border-left-color: var(--ice-melt); background: rgba(211,228,241,0.08);">
+      <blockquote>先做，真的很重要。</blockquote>
+      <p class="iq-note">与其瞻前顾后，不如先在最擅长的地方做出成绩。</p>
+    </div>
+
+    <div class="inline-quote fade-in" style="border-left-color: var(--peach-dust); background: rgba(240,216,204,0.08);">
+      <blockquote>Data is everything.</blockquote>
+      <p class="iq-note">数据好看，故事就有重量；数据不好看，说再多都像 PPT。</p>
+    </div>
+  </section>
+
+  <!-- ── Page CTA ── -->
+  <div class="page-cta fade-in">
+    <a href="#" data-goto-page="page2026">继续：2026 展望 →</a>
+  </div>
+
+</div><!-- page2025 -->
+
+<!-- ════════════════════════════════════════ -->
+<!--  2026 PAGE                              -->
+<!-- ════════════════════════════════════════ -->
+<div class="page" id="page2026">
+
+  <!-- ── Header ── -->
+  <section class="section" style="padding-bottom: 3rem;">
+    <div class="fade-in">
+      <div class="section-tag">2026 — 展望</div>
+      <h1 class="section-title">两条主线<br>AI × Crypto</h1>
+      <p class="section-desc">保持学习，保持在场。机会会自己走向你。</p>
+    </div>
+  </section>
+
+  <!-- ── Goal Cards ── -->
+  <section class="section" style="padding-top: 0;">
+    <div class="goals-grid fade-in">
+      <div class="goal-card" style="border-top: 3px solid var(--ice-melt);">
+        <div class="gc-title">理解大模型底层逻辑</div>
+        <ul class="gc-bullets">
+          <li>AI 越强大，越需要知道它怎么工作</li>
+          <li>什么时候会胡说、怎么让它稳定输出</li>
+          <li>底层理解 = 更好地驾驭工具</li>
+        </ul>
+      </div>
+
+      <div class="goal-card" style="border-top: 3px solid var(--almost-aqua);">
+        <div class="gc-title">带脑子地用 AI</div>
+        <ul class="gc-bullets">
+          <li>不再"丢问题等答案"</li>
+          <li>搭系统：分层提问、组合工具</li>
+          <li>让 AI 做规划 / 执行 / 复盘，<strong>拉满杠杆</strong></li>
+        </ul>
+      </div>
+
+      <div class="goal-card" style="border-top: 3px solid var(--peach-dust);">
+        <div class="gc-title">Crypto：保持在场</div>
+        <ul class="gc-bullets">
+          <li>市场有周期，相信币圈有未来</li>
+          <li>AI Agent → marketplace / 支付 / 结算</li>
+          <li>可编程价值载体 = 长期需求</li>
+        </ul>
+      </div>
+
+      <div class="goal-card" style="border-top: 3px solid var(--orchid-tint);">
+        <div class="gc-title">上限取决于人</div>
+        <ul class="gc-bullets">
+          <li>AI 放大你，但放大的是<strong>你本来的方向</strong></li>
+          <li>正确的人 + 好品味 + 好思维</li>
+          <li>工具再强，<strong>人的判断力才是核心</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Color band ── -->
+  <div class="color-band-tall fade-in">
+    <div class="band-inner" style="background: var(--ice-melt);"></div>
+  </div>
+
+  <!-- ── AI Signal ── -->
+  <section class="section">
+    <div class="fade-in">
+      <div class="section-tag">关于 AI</div>
+      <h2 class="section-title">又要变天了</h2>
+      <p class="section-desc">上一次有这种感觉，还是 GPT 刚出来的时候。</p>
+    </div>
+
+    <div class="timeline-wrap fade-in" style="padding-left: 0; margin-top: -1rem;">
+      <div style="padding-left: 0;">
+        <ul class="tl-bullets">
+          <li>推特信息密度在变——从"太神奇了"到各种实战赚钱案例</li>
+          <li>上一次我把 AI 用在工作里，像拿到<strong>作弊神器</strong></li>
+          <li>被 manager 夸 presentation 进步很大——<strong>其实在用 AI</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Fullscreen Quote (B2) ── -->
+  <div class="fullscreen-quote fade-in">
+    <div class="fq-bg" style="background: linear-gradient(135deg, var(--lemon-icing), var(--almost-aqua));"></div>
+    <div class="fq-content">
+      <div class="fq-mark">"</div>
+      <div class="fq-text">对完全不懂代码的人来说，AI 是一次超级公平的机会。</div>
+      <div class="fq-note">它把大家拉回到一个更接近的起跑线。<br>这个机会太贵了，不用真的会后悔。</div>
+    </div>
+  </div>
+
+  <!-- ── Crypto ── -->
+  <section class="section">
+    <div class="fade-in">
+      <div class="section-tag">关于 Crypto</div>
+      <h2 class="section-title">保持在场<br>等待周期</h2>
+    </div>
+
+    <div class="inline-quote fade-in" style="border-left-color: var(--lemon-icing); background: rgba(246,235,200,0.1);">
+      <blockquote>任何市场都有周期，我还是相信币圈会有未来。</blockquote>
+      <p class="iq-note">AI Agent 会带来新需求——marketplace、支付、结算、激励，最终都需要可编程的价值载体。</p>
+    </div>
+  </section>
+
+  <!-- ── Closing Fullscreen Quote ── -->
+  <div class="fullscreen-quote fade-in">
+    <div class="fq-bg" style="background: linear-gradient(135deg, var(--ice-melt), var(--orchid-tint), var(--peach-dust));"></div>
+    <div class="fq-content">
+      <div class="fq-mark">"</div>
+      <div class="fq-text">你只要一直在场，<br>机会会自己走向你。</div>
+    </div>
+  </div>
+
+</div><!-- page2026 -->
+
+<!-- ── Pantone Bar ── -->
+<div class="pantone-bar">
+  <div class="swatch" style="background: var(--lemon-icing);" data-name="Lemon Icing"></div>
+  <div class="swatch" style="background: var(--nimbus-cloud);" data-name="Nimbus Cloud"></div>
+  <div class="swatch" style="background: var(--raindrops-roses);" data-name="Raindrops on Roses"></div>
+  <div class="swatch" style="background: var(--cloud-dancer);" data-name="Cloud Dancer"></div>
+  <div class="swatch" style="background: var(--ice-melt);" data-name="Ice Melt"></div>
+  <div class="swatch" style="background: var(--peach-dust);" data-name="Peach Dust"></div>
+  <div class="swatch" style="background: var(--almost-aqua);" data-name="Almost Aqua"></div>
+  <div class="swatch" style="background: var(--orchid-tint);" data-name="Orchid Tint"></div>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <p>— Amelia</p>
+</footer>
+
+<!-- ══════════════════════════════════════ -->
+<!--  SCRIPTS                              -->
+<!-- ══════════════════════════════════════ -->
+<script>
+  // ── Page Switching ──
+  const pages = document.querySelectorAll('.page');
+  const navLinks = document.querySelectorAll('.top-nav a[data-page]');
+  const yearCards = document.querySelectorAll('[data-goto]');
+  const pageCTAs = document.querySelectorAll('[data-goto-page]');
+  const progressTrack = document.getElementById('progressTrack');
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+
+  let currentPage = 'home';
+
+  function switchPage(pageId) {
+    currentPage = pageId;
+    pages.forEach(p => p.classList.remove('active'));
+    navLinks.forEach(a => a.classList.remove('active'));
+
+    const target = document.getElementById(pageId);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Re-observe fade-in
+      setTimeout(() => {
+        target.querySelectorAll('.fade-in').forEach(el => {
+          el.classList.remove('visible');
+          observer.observe(el);
+        });
+        // Trigger immediately visible
+        setTimeout(() => {
+          target.querySelectorAll('.fade-in').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+              el.classList.add('visible');
+            }
+          });
+        }, 50);
+      }, 10);
+    }
+
+    // Update nav
+    navLinks.forEach(a => {
+      if (a.dataset.page === pageId) a.classList.add('active');
+    });
+
+    // Update progress
+    if (pageId === 'home') {
+      progressTrack.classList.remove('visible');
+    } else {
+      progressTrack.classList.add('visible');
+      progressLabel.textContent = pageId === 'page2025' ? '2025' : '2026';
+    }
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      switchPage(link.dataset.page);
+    });
+  });
+
+  yearCards.forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      switchPage(card.dataset.goto);
+    });
+  });
+
+  pageCTAs.forEach(cta => {
+    cta.addEventListener('click', e => {
+      e.preventDefault();
+      switchPage(cta.dataset.gotoPage);
+    });
+  });
+
+  // ── Scroll Progress ──
+  window.addEventListener('scroll', () => {
+    if (currentPage === 'home') return;
+
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progressFill.style.height = pct + '%';
+  });
+
+  // ── Fade-in Observer ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Timeline node in-view ──
+  const nodeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.timeline-node').forEach(el => nodeObserver.observe(el));
+</script>
+
+</body>
+</html>
